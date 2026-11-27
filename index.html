@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -8,10 +9,8 @@
 
 <style>
 :root{
- --page:#132d4c;
  --blue:#279bd8;
  --deep:#167dbb;
- --ink:#f1f7ff;
 }
 
 *{box-sizing:border-box}
@@ -43,7 +42,7 @@ header{
  position:relative;
 }
 
-/* PIXEL DICE WAVE TITLE */
+/* PIXEL DICE - WHOLE TITLE ANIMATION */
 
 h1{
  position:relative;
@@ -58,84 +57,28 @@ h1{
   0 0 8px #39caff,
   0 0 18px #39caff,
   0 0 30px #a34cff;
+ animation:titleFloat 3.5s ease-in-out infinite;
+ transform-origin:center;
 }
 
 h1 span{
  display:inline-block;
- animation:letterWave 2.8s ease-in-out infinite;
 }
 
-h1 span:nth-child(1){animation-delay:0s}
-h1 span:nth-child(2){animation-delay:.12s}
-h1 span:nth-child(3){animation-delay:.24s}
-h1 span:nth-child(4){animation-delay:.36s}
-h1 span:nth-child(5){animation-delay:.48s}
-h1 span:nth-child(6){animation-delay:.72s}
-h1 span:nth-child(7){animation-delay:.84s}
-h1 span:nth-child(8){animation-delay:.96s}
-h1 span:nth-child(9){animation-delay:1.08s}
-h1 span:nth-child(10){animation-delay:1.2s}
-
-@keyframes letterWave{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-13px)}
-}
-
-.cosmic h1,.neon h1{color:#fff}
-
-h1::before,
-h1::after{
- content:attr(data-text);
- position:absolute;
- inset:0;
- pointer-events:none;
-}
-
-h1::before{
- color:#00eaff;
- animation:pixelGlitch 3s infinite;
-}
-
-h1::after{
- color:#d64cff;
- animation:pixelGlitch2 3.4s infinite;
-}
-
-@keyframes pixelGlitch{
- 0%,88%,100%{
-  clip-path:inset(0 0 0 0);
-  transform:translate(0);
+@keyframes titleFloat{
+ 0%,100%{
+  transform:translateY(0) rotate(-2deg) scale(1);
+  text-shadow:0 3px 0 #fff,0 0 8px #39caff,0 0 18px #39caff,0 0 30px #a34cff;
  }
- 90%{
-  clip-path:inset(15% 0 65% 0);
-  transform:translate(-4px,2px);
+ 25%{
+  transform:translateY(-9px) rotate(1deg) scale(1.035);
  }
- 92%{
-  clip-path:inset(55% 0 20% 0);
-  transform:translate(4px,-2px);
+ 50%{
+  transform:translateY(0) rotate(2deg) scale(1);
+  text-shadow:0 3px 0 #fff,0 0 12px #39caff,0 0 25px #a34cff,0 0 40px #a34cff;
  }
- 94%{
-  clip-path:inset(35% 0 45% 0);
-  transform:translate(-2px,1px);
- }
-}
-
-@keyframes pixelGlitch2{
- 0%,86%,100%{
-  clip-path:inset(0 0 0 0);
-  transform:translate(0);
- }
- 88%{
-  clip-path:inset(65% 0 10% 0);
-  transform:translate(4px,1px);
- }
- 91%{
-  clip-path:inset(20% 0 55% 0);
-  transform:translate(-3px,-2px);
- }
- 94%{
-  clip-path:inset(45% 0 35% 0);
-  transform:translate(2px,1px);
+ 75%{
+  transform:translateY(-6px) rotate(-1deg) scale(1.025);
  }
 }
 
@@ -156,9 +99,7 @@ h1::after{
  transition:transform .3s,background .3s;
 }
 
-.gear-btn:hover{
- transform:rotate(45deg);
-}
+.gear-btn:hover{transform:rotate(45deg)}
 
 main{
  max-width:900px;
@@ -173,12 +114,6 @@ main{
  padding:clamp(16px,4vw,28px);
  box-shadow:0 8px 28px #0005;
  margin-bottom:18px;
-}
-
-.cosmic .panel,.neon .panel{
- background:#172849ef;
- color:#f4f8ff;
- box-shadow:0 8px 28px #0005;
 }
 
 .section-title{
@@ -244,9 +179,7 @@ main{
  box-shadow:0 1px 2px #0002;
 }
 
-.die.rolling{
- animation:roll .55s ease-in-out;
-}
+.die.rolling{animation:roll .55s ease-in-out}
 
 @keyframes roll{
  0%{transform:rotate(0) scale(1)}
@@ -260,11 +193,7 @@ main{
 }
 
 .rainbow .die-inner{
- background:linear-gradient(
-  135deg,
-  #ff4242,#ffad35,#fff04b,
-  #42d66d,#36b9ff,#8d5cff,#ed54c9
- );
+ background:linear-gradient(135deg,#ff4242,#ffad35,#fff04b,#42d66d,#36b9ff,#8d5cff,#ed54c9);
  background-size:300% 300%;
  animation:rainbow 2.4s linear infinite;
 }
@@ -279,11 +208,7 @@ main{
 .die.mega-active{
  animation:megaFloat 2.8s ease-in-out infinite;
  border-color:#fff;
- box-shadow:
-  0 0 7px #00f0ff,
-  0 0 16px #00eaff,
-  0 0 28px #00aaff,
-  0 0 42px #008cff;
+ box-shadow:0 0 7px #00f0ff,0 0 16px #00eaff,0 0 28px #00aaff,0 0 42px #008cff;
 }
 
 @keyframes megaFloat{
@@ -291,9 +216,7 @@ main{
  50%{transform:translateY(-12px) rotate(3deg)}
 }
 
-.die.mega-stopping{
- animation:megaStop .55s ease-out forwards;
-}
+.die.mega-stopping{animation:megaStop .55s ease-out forwards}
 
 @keyframes megaStop{
  0%{transform:scale(1.13) rotate(20deg)}
@@ -322,11 +245,7 @@ button,select{
 }
 
 button:active{transform:scale(.97)}
-
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
+button:disabled{opacity:.5;cursor:not-allowed}
 
 .primary{
  background:var(--blue);
@@ -335,11 +254,6 @@ button:disabled{
 }
 
 .secondary{
- background:#28436c;
- color:#fff;
-}
-
-.cosmic .secondary,.neon .secondary{
  background:#28436c;
  color:#fff;
 }
@@ -356,16 +270,14 @@ button:disabled{
  margin:12px 0 0;
 }
 
-/* ONE SETTINGS MENU */
+/* SETTINGS */
 
 .settings-panel{
  display:none;
  animation:settingsOpen .3s ease;
 }
 
-.settings-panel.open{
- display:block;
-}
+.settings-panel.open{display:block}
 
 @keyframes settingsOpen{
  from{opacity:0;transform:translateY(-10px)}
@@ -377,9 +289,7 @@ button:disabled{
  border-bottom:1px solid #3a5276;
 }
 
-.setting-section:last-child{
- border-bottom:0;
-}
+.setting-section:last-child{border-bottom:0}
 
 .setting-heading{
  font-size:17px;
@@ -427,6 +337,43 @@ select{
  flex-wrap:wrap;
 }
 
+.sound-controls{
+ max-width:440px;
+ margin:15px auto 5px;
+}
+
+.volume-control{
+ margin:18px 5px;
+}
+
+.volume-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:9px;
+ font-weight:700;
+}
+
+.volume-value{
+ color:#56d8ff;
+ min-width:42px;
+ text-align:right;
+}
+
+input[type=range]{
+ width:100%;
+ accent-color:#35caff;
+ cursor:pointer;
+}
+
+.sound-note{
+ text-align:center;
+ opacity:.7;
+ font-size:12px;
+ margin-top:12px;
+}
+
 footer{
  text-align:center;
  font-size:12px;
@@ -454,11 +401,9 @@ footer{
 <body>
 
 <header>
- <h1 data-text="PIXEL DICE">
-  <span>P</span><span>I</span><span>X</span><span>E</span><span>L</span>
-  <span> </span><span>D</span><span>I</span><span>C</span><span>E</span>
+ <h1>
+  <span>PIXEL DICE</span>
  </h1>
-
  <button class="gear-btn" id="gearBtn" aria-label="Settings">⚙️</button>
 </header>
 
@@ -481,11 +426,8 @@ footer{
  </div>
 </section>
 
-<!-- ALL SETTINGS IN ONE MENU -->
-
 <section class="panel settings-panel" id="settingsPanel">
 
- <!-- DICE BACKGROUND -->
  <div class="setting-section">
   <div class="setting-heading" data-i="diceBgTitle">ФОН КУБИКІВ</div>
 
@@ -502,12 +444,10 @@ footer{
     <span data-i="color1">Color 1</span>
     <input type="color" id="stageA" value="#d8f3ff">
    </label>
-
    <label>
     <span data-i="color2">Color 2</span>
     <input type="color" id="stageB" value="#a9e2ff">
    </label>
-
    <button class="secondary small" id="stageMix" data-i="mix">MIX COLORS</button>
   </div>
 
@@ -519,7 +459,6 @@ footer{
   </div>
  </div>
 
- <!-- MAIN BACKGROUND -->
  <div class="setting-section">
   <div class="setting-heading" data-i="mainBgTitle">ГОЛОВНИЙ ФОН</div>
 
@@ -536,12 +475,10 @@ footer{
     <span data-i="color1">Color 1</span>
     <input type="color" id="mainA" value="#dff5ff">
    </label>
-
    <label>
     <span data-i="color2">Color 2</span>
     <input type="color" id="mainB" value="#b9f1d2">
    </label>
-
    <button class="secondary small" id="mainMix" data-i="mix">MIX COLORS</button>
   </div>
 
@@ -553,10 +490,8 @@ footer{
   </div>
  </div>
 
- <!-- LANGUAGE -->
  <div class="setting-section">
   <div class="setting-heading" data-i="languageTitle">МОВА</div>
-
   <div class="sound-language">
    <select id="language">
     <option value="uk">🇺🇦 Українська</option>
@@ -566,20 +501,44 @@ footer{
   </div>
  </div>
 
- <!-- SOUND -->
+ <!-- SOUND SETTINGS -->
+
  <div class="setting-section">
-  <div class="setting-heading" data-i="soundTitle">ЗВУК</div>
+  <div class="setting-heading" data-i="soundTitle">SOUND</div>
 
   <div class="sound-language">
    <button class="secondary" id="soundBtn">ЗВУК: ВИМК.</button>
   </div>
+
+  <div class="sound-controls">
+
+   <div class="volume-control">
+    <div class="volume-top">
+     <span>🎵 <span data-i="musicVolume">Music Volume</span></span>
+     <span class="volume-value" id="musicValue">35%</span>
+    </div>
+    <input type="range" id="musicVolume" min="0" max="100" value="35">
+   </div>
+
+   <div class="volume-control">
+    <div class="volume-top">
+     <span>🔊 <span data-i="effectsVolume">Effects Volume</span></span>
+     <span class="volume-value" id="effectsValue">65%</span>
+    </div>
+    <input type="range" id="effectsVolume" min="0" max="100" value="65">
+   </div>
+
+   <div class="sound-note" data-i="soundNote">
+    Музика та звукові ефекти налаштовуються окремо
+   </div>
+
+  </div>
  </div>
 
 </section>
-
 </main>
 
-<footer>PIXEL DICE · 2.0</footer>
+<footer>PIXEL DICE · 2.1</footer>
 
 <script>
 const COLORS=[
@@ -593,91 +552,52 @@ const COLORS=[
 
 const TEXT={
  uk:{
-  dice:'КОЛЬОРОВІ КУБИКИ',
-  roll:'КИДОК',
-  mega:'МЕГА КИДОК',
+  dice:'КОЛЬОРОВІ КУБИКИ',roll:'КИДОК',mega:'МЕГА КИДОК',
   ready:'Натисни КИДОК, щоб почати',
-  diceBgTitle:'ФОН КУБИКІВ',
-  mainBgTitle:'ГОЛОВНИЙ ФОН',
-  color1:'Колір 1',
-  color2:'Колір 2',
-  mix:'ЗМІШАТИ КОЛЬОРИ',
-  upload:'Завантажити фото',
-  languageTitle:'МОВА',
-  soundTitle:'ЗВУК',
-  sound:'ЗВУК: ',
-  on:'УВІМК.',
-  off:'ВИМК.',
-  megaStart:'МЕГА КИДОК...',
-  revealing:'Зупиняється кубик',
+  diceBgTitle:'ФОН КУБИКІВ',mainBgTitle:'ГОЛОВНИЙ ФОН',
+  color1:'Колір 1',color2:'Колір 2',mix:'ЗМІШАТИ КОЛЬОРИ',
+  upload:'Завантажити фото',languageTitle:'МОВА',
+  soundTitle:'SOUND',musicVolume:'Гучність музики',
+  effectsVolume:'Гучність ефектів',
+  soundNote:'Музика та звукові ефекти налаштовуються окремо',
+  sound:'ЗВУК: ',on:'УВІМК.',off:'ВИМК.',
+  megaStart:'МЕГА КИДОК...',revealing:'Зупиняється кубик',
   complete:'МЕГА КИДОК ЗАВЕРШЕНО!',
-  rainbow:'ВЕСЕЛКОВИЙ КУБИК! ×3',
-  result:'Кидок завершено!',
-  classic:'Класичний',
-  neon:'Неон',
-  space:'Космос',
-  sunset:'Захід сонця',
-  mint:'М’ята',
-  cosmic:'Космос',
-  sky:'Небо'
+  rainbow:'ВЕСЕЛКОВИЙ КУБИК! ×3',result:'Кидок завершено!',
+  classic:'Класичний',neon:'Неон',space:'Космос',
+  sunset:'Захід сонця',mint:'М’ята',cosmic:'Космос',sky:'Небо'
  },
  ru:{
-  dice:'ЦВЕТНЫЕ КУБИКИ',
-  roll:'БРОСОК',
-  mega:'МЕГА БРОСОК',
+  dice:'ЦВЕТНЫЕ КУБИКИ',roll:'БРОСОК',mega:'МЕГА БРОСОК',
   ready:'Нажми БРОСОК, чтобы начать',
-  diceBgTitle:'ФОН КУБИКОВ',
-  mainBgTitle:'ГЛАВНЫЙ ФОН',
-  color1:'Цвет 1',
-  color2:'Цвет 2',
-  mix:'СМЕШАТЬ ЦВЕТА',
-  upload:'Загрузить фото',
-  languageTitle:'ЯЗЫК',
-  soundTitle:'ЗВУК',
-  sound:'ЗВУК: ',
-  on:'ВКЛ.',
-  off:'ВЫКЛ.',
-  megaStart:'МЕГА БРОСОК...',
-  revealing:'Останавливается кубик',
+  diceBgTitle:'ФОН КУБИКОВ',mainBgTitle:'ГЛАВНЫЙ ФОН',
+  color1:'Цвет 1',color2:'Цвет 2',mix:'СМЕШАТЬ ЦВЕТА',
+  upload:'Загрузить фото',languageTitle:'ЯЗЫК',
+  soundTitle:'SOUND',musicVolume:'Громкость музыки',
+  effectsVolume:'Громкость эффектов',
+  soundNote:'Музыка и звуковые эффекты настраиваются отдельно',
+  sound:'ЗВУК: ',on:'ВКЛ.',off:'ВЫКЛ.',
+  megaStart:'МЕГА БРОСОК...',revealing:'Останавливается кубик',
   complete:'МЕГА БРОСОК ЗАВЕРШЁН!',
-  rainbow:'РАДУЖНЫЙ КУБИК! ×3',
-  result:'Бросок завершён!',
-  classic:'Классический',
-  neon:'Неон',
-  space:'Космос',
-  sunset:'Закат',
-  mint:'Мята',
-  cosmic:'Космос',
-  sky:'Небо'
+  rainbow:'РАДУЖНЫЙ КУБИК! ×3',result:'Бросок завершён!',
+  classic:'Классический',neon:'Неон',space:'Космос',
+  sunset:'Закат',mint:'Мята',cosmic:'Космос',sky:'Небо'
  },
  en:{
-  dice:'COLOR DICE',
-  roll:'ROLL',
-  mega:'MEGA ROLL',
+  dice:'COLOR DICE',roll:'ROLL',mega:'MEGA ROLL',
   ready:'Press ROLL to start',
-  diceBgTitle:'DICE BACKGROUND',
-  mainBgTitle:'MAIN BACKGROUND',
-  color1:'Color 1',
-  color2:'Color 2',
-  mix:'MIX COLORS',
-  upload:'Upload your photo',
-  languageTitle:'LANGUAGE',
-  soundTitle:'SOUND',
-  sound:'SOUND: ',
-  on:'ON',
-  off:'OFF',
-  megaStart:'MEGA ROLL...',
-  revealing:'Stopping dice',
+  diceBgTitle:'DICE BACKGROUND',mainBgTitle:'MAIN BACKGROUND',
+  color1:'Color 1',color2:'Color 2',mix:'MIX COLORS',
+  upload:'Upload your photo',languageTitle:'LANGUAGE',
+  soundTitle:'SOUND',musicVolume:'Music Volume',
+  effectsVolume:'Effects Volume',
+  soundNote:'Music and sound effects are controlled separately',
+  sound:'SOUND: ',on:'ON',off:'OFF',
+  megaStart:'MEGA ROLL...',revealing:'Stopping dice',
   complete:'MEGA ROLL COMPLETE!',
-  rainbow:'RAINBOW DICE! ×3',
-  result:'Roll complete!',
-  classic:'Classic',
-  neon:'Neon',
-  space:'Space',
-  sunset:'Sunset',
-  mint:'Mint',
-  cosmic:'Cosmic',
-  sky:'Sky'
+  rainbow:'RAINBOW DICE! ×3',result:'Roll complete!',
+  classic:'Classic',neon:'Neon',space:'Space',
+  sunset:'Sunset',mint:'Mint',cosmic:'Cosmic',sky:'Sky'
  }
 };
 
@@ -689,8 +609,15 @@ let rollCount=0;
 let rolling=false;
 let soundOn=false;
 let audioCtx=null;
+let musicGain=null;
+let effectsGain=null;
+let musicTimer=null;
+let musicStep=0;
 let stageObjectUrl=null;
 let mainObjectUrl=null;
+
+let musicVolume=0.35;
+let effectsVolume=0.65;
 
 function tr(key){
  return TEXT[language][key]||key;
@@ -701,9 +628,7 @@ function translate(){
   el.textContent=tr(el.dataset.i);
  });
 
- $('soundBtn').textContent=
-  tr('sound')+(soundOn?tr('on'):tr('off'));
-
+ $('soundBtn').textContent=tr('sound')+(soundOn?tr('on'):tr('off'));
  $('rollStatus').textContent=tr('ready');
  document.documentElement.lang=language;
 }
@@ -719,34 +644,181 @@ $('gearBtn').onclick=()=>{
  $('settingsPanel').classList.toggle('open');
 };
 
-/* SOUND SYSTEM */
+/* AUDIO SYSTEM */
 
-function playTone(freq=440,duration=.09,type='sine',volume=.035){
+function setupAudio(){
+ if(audioCtx)return;
+
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)return;
+
+ audioCtx=new AudioContextClass();
+
+ musicGain=audioCtx.createGain();
+ effectsGain=audioCtx.createGain();
+
+ musicGain.gain.value=musicVolume;
+ effectsGain.gain.value=effectsVolume;
+
+ musicGain.connect(audioCtx.destination);
+ effectsGain.connect(audioCtx.destination);
+}
+
+/* SOUND EFFECTS */
+
+function playTone(freq=440,duration=.09,type='sine',volume=.5){
  if(!soundOn)return;
 
  try{
-  audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+  setupAudio();
+  if(!audioCtx)return;
 
   const osc=audioCtx.createOscillator();
   const gain=audioCtx.createGain();
 
   osc.type=type;
   osc.frequency.value=freq;
-  gain.gain.value=volume;
 
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc.start();
+  gain.gain.setValueAtTime(
+   Math.max(.0001,volume),
+   audioCtx.currentTime
+  );
 
   gain.gain.exponentialRampToValueAtTime(
    .001,
    audioCtx.currentTime+duration
   );
 
+  osc.connect(gain);
+  gain.connect(effectsGain);
+
+  osc.start();
   osc.stop(audioCtx.currentTime+duration);
  }catch(e){}
 }
+
+/* ORIGINAL ELECTRONIC MUSIC */
+
+const melody=[
+ 523.25,659.25,783.99,659.25,
+ 587.33,698.46,880,698.46,
+ 523.25,659.25,783.99,1046.5,
+ 880,783.99,659.25,587.33
+];
+
+function musicNote(freq,duration,type='triangle',volume=.22){
+ if(!soundOn||!audioCtx||!musicGain)return;
+
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+
+ osc.type=type;
+ osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+
+ gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+ gain.gain.linearRampToValueAtTime(
+  volume,
+  audioCtx.currentTime+.025
+ );
+ gain.gain.exponentialRampToValueAtTime(
+  .0001,
+  audioCtx.currentTime+duration
+ );
+
+ osc.connect(gain);
+ gain.connect(musicGain);
+
+ osc.start();
+ osc.stop(audioCtx.currentTime+duration+.02);
+}
+
+function musicTick(){
+ if(!soundOn)return;
+
+ const i=musicStep%16;
+ const note=melody[i];
+
+ musicNote(note,.2,'triangle',.22);
+
+ if(i%4===0){
+  musicNote(note/2,.35,'sine',.15);
+ }
+
+ if(i%2===0){
+  musicNote(note*2,.12,'sine',.045);
+ }
+
+ musicStep++;
+ musicTimer=setTimeout(musicTick,220);
+}
+
+function startMusic(){
+ if(!soundOn)return;
+
+ setupAudio();
+ if(!audioCtx)return;
+
+ audioCtx.resume();
+
+ if(musicTimer)clearTimeout(musicTimer);
+
+ musicStep=0;
+ musicTick();
+}
+
+function stopMusic(){
+ if(musicTimer){
+  clearTimeout(musicTimer);
+  musicTimer=null;
+ }
+}
+
+/* VOLUME CONTROLS */
+
+$('musicVolume').oninput=e=>{
+ musicVolume=Number(e.target.value)/100;
+ $('musicValue').textContent=e.target.value+'%';
+
+ if(musicGain){
+  musicGain.gain.setTargetAtTime(
+   musicVolume,
+   audioCtx.currentTime,
+   .04
+  );
+ }
+};
+
+$('effectsVolume').oninput=e=>{
+ effectsVolume=Number(e.target.value)/100;
+ $('effectsValue').textContent=e.target.value+'%';
+
+ if(effectsGain){
+  effectsGain.gain.setTargetAtTime(
+   effectsVolume,
+   audioCtx.currentTime,
+   .04
+  );
+ }
+};
+
+/* SOUND BUTTON */
+
+$('soundBtn').onclick=async()=>{
+ soundOn=!soundOn;
+
+ $('soundBtn').textContent=tr('sound')+(soundOn?tr('on'):tr('off'));
+
+ if(soundOn){
+  setupAudio();
+  if(audioCtx)await audioCtx.resume();
+  playTone(520,.16,'sine',.5);
+  startMusic();
+ }else{
+  stopMusic();
+ }
+};
+
+/* DICE */
 
 function makeDie(container){
  const die=document.createElement('div');
@@ -785,8 +857,8 @@ function randomColor(){
 }
 
 function rollSounds(){
- playTone(260,.07,'triangle');
- setTimeout(()=>playTone(390,.07,'triangle'),100);
+ playTone(260,.07,'triangle',.5);
+ setTimeout(()=>playTone(390,.07,'triangle',.5),100);
 }
 
 function setButtonsDisabled(disabled){
@@ -805,14 +877,11 @@ async function normalRoll(){
 
  const results=Array.from({length:4},randomColor);
 
- const rainbowIndex=
-  rollCount%10===0
-   ?Math.floor(Math.random()*4)
-   :-1;
+ const rainbowIndex=rollCount%10===0
+  ?Math.floor(Math.random()*4)
+  :-1;
 
- mainDice.forEach(d=>{
-  d.classList.add('rolling');
- });
+ mainDice.forEach(d=>d.classList.add('rolling'));
 
  rollSounds();
 
@@ -826,11 +895,11 @@ async function normalRoll(){
  $('rollStatus').textContent=
   rainbowIndex>=0
    ?'🌈 '+tr('rainbow')
-   :tr('result')+' #' +rollCount;
+   :tr('result')+' #'+rollCount;
 
  if(rainbowIndex>=0){
-  playTone(660,.18,'sine');
-  setTimeout(()=>playTone(880,.2,'sine'),140);
+  playTone(660,.18,'sine',.6);
+  setTimeout(()=>playTone(880,.2,'sine',.6),140);
  }
 
  rolling=false;
@@ -848,17 +917,15 @@ async function megaRoll(){
 
  const results=Array.from({length:4},randomColor);
 
- const rainbowIndex=
-  rollCount%10===0
-   ?Math.floor(Math.random()*4)
-   :-1;
+ const rainbowIndex=rollCount%10===0
+  ?Math.floor(Math.random()*4)
+  :-1;
 
  document.body.classList.add('neon');
 
  mainDice.forEach(d=>{
   d.classList.remove('rainbow','rolling','mega-stopping');
-  d.classList.add('mega-active');
-  d.classList.add('hidden-result');
+  d.classList.add('mega-active','hidden-result');
  });
 
  $('rollStatus').textContent=tr('megaStart');
@@ -866,7 +933,6 @@ async function megaRoll(){
  rollSounds();
 
  for(let i=0;i<4;i++){
-
   const die=mainDice[i];
 
   const totalSteps=15;
@@ -874,52 +940,40 @@ async function megaRoll(){
   const endDelay=270;
 
   for(let step=0;step<totalSteps;step++){
-
    const progress=step/(totalSteps-1);
+   const delay=startDelay+(endDelay-startDelay)*progress*progress;
 
-   const delay=
-    startDelay+
-    (endDelay-startDelay)*progress*progress;
-
-   const color=
-    step===totalSteps-1
-     ?results[i]
-     :randomColor();
+   const color=step===totalSteps-1?results[i]:randomColor();
 
    setDie(die,color.value,false);
 
-   $('rollStatus').textContent=
-    tr('revealing')+' '+(i+1)+' / 4';
+   $('rollStatus').textContent=tr('revealing')+' '+(i+1)+' / 4';
 
-   playTone(300+Math.random()*300,.035,'sine',.015);
+   playTone(300+Math.random()*300,.035,'sine',.18);
 
    await sleep(delay);
   }
 
-  die.classList.remove('hidden-result');
-  die.classList.remove('mega-active');
+  die.classList.remove('hidden-result','mega-active');
   die.classList.add('mega-stopping');
 
   setDie(die,results[i].value,i===rainbowIndex);
 
-  playTone(520+i*100,.12,'sine');
+  playTone(520+i*100,.12,'sine',.5);
 
   await sleep(230);
  }
 
  mainDice.forEach(d=>{
-  d.classList.remove('mega-active');
-  d.classList.remove('mega-stopping');
+  d.classList.remove('mega-active','mega-stopping');
  });
 
  $('rollStatus').textContent=
-  rainbowIndex>=0
-   ?'🌈 '+tr('rainbow')
-   :tr('complete');
+  rainbowIndex>=0?'🌈 '+tr('rainbow'):tr('complete');
 
  if(rainbowIndex>=0){
-  playTone(760,.22);
-  setTimeout(()=>playTone(980,.22),160);
+  playTone(760,.22,'sine',.6);
+  setTimeout(()=>playTone(980,.22,'sine',.6),160);
  }
 
  await sleep(500);
@@ -937,7 +991,6 @@ $('megaBtn').onclick=megaRoll;
 
 function setStageBackground(value){
  const stage=$('diceStage');
-
  stage.style.backgroundImage='none';
 
  const presets={
@@ -957,7 +1010,6 @@ document.querySelectorAll('[data-stage]').forEach(btn=>{
 
 $('stageMix').onclick=()=>{
  $('diceStage').style.backgroundImage='none';
-
  $('diceStage').style.background=
   `linear-gradient(135deg,${$('stageA').value},${$('stageB').value})`;
 };
@@ -967,7 +1019,6 @@ $('stageUpload').onchange=e=>{
  if(!file)return;
 
  if(stageObjectUrl)URL.revokeObjectURL(stageObjectUrl);
-
  stageObjectUrl=URL.createObjectURL(file);
 
  $('diceStage').style.background=
@@ -1001,7 +1052,6 @@ document.querySelectorAll('[data-main]').forEach(btn=>{
 $('mainMix').onclick=()=>{
  document.body.classList.remove('cosmic','neon');
  document.body.style.backgroundImage='';
-
  document.body.style.background=
   `linear-gradient(135deg,${$('mainA').value},${$('mainB').value})`;
 };
@@ -1011,24 +1061,11 @@ $('mainUpload').onchange=e=>{
  if(!file)return;
 
  if(mainObjectUrl)URL.revokeObjectURL(mainObjectUrl);
-
  mainObjectUrl=URL.createObjectURL(file);
 
  document.body.classList.remove('cosmic','neon');
-
  document.body.style.background=
   `center/cover fixed no-repeat url("${mainObjectUrl}")`;
-};
-
-/* SOUND BUTTON */
-
-$('soundBtn').onclick=()=>{
- soundOn=!soundOn;
-
- $('soundBtn').textContent=
-  tr('sound')+(soundOn?tr('on'):tr('off'));
-
- if(soundOn)playTone(520,.12);
 };
 
 /* INITIAL STATE */
