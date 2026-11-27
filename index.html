@@ -42,16 +42,86 @@ header{
  text-align:center;
 }
 
+/* PIXEL DICE TITLE */
+
 h1{
+ position:relative;
+ display:inline-block;
  margin:0;
  color:var(--deep);
  font-size:clamp(38px,9vw,62px);
  letter-spacing:4px;
  font-weight:900;
- text-shadow:0 3px 0 #fff,0 0 16px #48c5ff55;
+ animation:titleFloat 2.8s ease-in-out infinite;
+ text-shadow:
+  0 3px 0 #fff,
+  0 0 8px #39caff,
+  0 0 18px #39caff,
+  0 0 30px #a34cff;
 }
 
 .cosmic h1,.neon h1{color:#fff}
+
+h1::before,
+h1::after{
+ content:attr(data-text);
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+}
+
+h1::before{
+ color:#00eaff;
+ animation:pixelGlitch 3s infinite;
+}
+
+h1::after{
+ color:#d64cff;
+ animation:pixelGlitch2 3.4s infinite;
+}
+
+@keyframes titleFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-12px)}
+}
+
+@keyframes pixelGlitch{
+ 0%,88%,100%{
+  clip-path:inset(0 0 0 0);
+  transform:translate(0);
+ }
+ 90%{
+  clip-path:inset(15% 0 65% 0);
+  transform:translate(-4px,2px);
+ }
+ 92%{
+  clip-path:inset(55% 0 20% 0);
+  transform:translate(4px,-2px);
+ }
+ 94%{
+  clip-path:inset(35% 0 45% 0);
+  transform:translate(-2px,1px);
+ }
+}
+
+@keyframes pixelGlitch2{
+ 0%,86%,100%{
+  clip-path:inset(0 0 0 0);
+  transform:translate(0);
+ }
+ 88%{
+  clip-path:inset(65% 0 10% 0);
+  transform:translate(4px,1px);
+ }
+ 91%{
+  clip-path:inset(20% 0 55% 0);
+  transform:translate(-3px,-2px);
+ }
+ 94%{
+  clip-path:inset(45% 0 35% 0);
+  transform:translate(2px,1px);
+ }
+}
 
 main{
  max-width:900px;
@@ -172,10 +242,10 @@ main{
  animation:megaFloat 2.8s ease-in-out infinite;
  border-color:#fff;
  box-shadow:
- 0 0 7px #00f0ff,
- 0 0 16px #00eaff,
- 0 0 28px #00aaff,
- 0 0 42px #008cff;
+  0 0 7px #00f0ff,
+  0 0 16px #00eaff,
+  0 0 28px #00aaff,
+  0 0 42px #008cff;
 }
 
 @keyframes megaFloat{
@@ -320,7 +390,7 @@ footer{
 <body>
 
 <header>
- <h1>PIXEL DICE</h1>
+ <h1 data-text="PIXEL DICE">PIXEL DICE</h1>
 </header>
 
 <main>
@@ -915,5 +985,5 @@ translate();
 
 </script>
 </body>
- </html>
- 
+</html>
+
