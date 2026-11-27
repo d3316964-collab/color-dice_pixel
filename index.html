@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -9,10 +8,10 @@
 
 <style>
 :root{
- --page:#dff5ff;
+ --page:#132d4c;
  --blue:#279bd8;
  --deep:#167dbb;
- --ink:#246b91;
+ --ink:#f1f7ff;
 }
 
 *{box-sizing:border-box}
@@ -20,8 +19,8 @@
 body{
  margin:0;
  font-family:Arial,Helvetica,sans-serif;
- background:var(--page);
- color:var(--ink);
+ background:linear-gradient(135deg,#132d4c,#2c1455,#073b48);
+ color:#fff;
  min-height:100vh;
  transition:background .4s;
 }
@@ -50,7 +49,7 @@ h1{
  position:relative;
  display:inline-block;
  margin:0;
- color:var(--deep);
+ color:#fff;
  font-size:clamp(38px,9vw,62px);
  letter-spacing:4px;
  font-weight:900;
@@ -150,20 +149,15 @@ h1::after{
  height:48px;
  padding:0;
  border-radius:15px;
- background:#fff;
- color:#167dbb;
+ background:#28436c;
+ color:#fff;
  font-size:26px;
- box-shadow:0 4px 12px #167dbb25;
+ box-shadow:0 4px 12px #0005;
  transition:transform .3s,background .3s;
 }
 
 .gear-btn:hover{
  transform:rotate(45deg);
-}
-
-.cosmic .gear-btn,.neon .gear-btn{
- background:#28436c;
- color:#fff;
 }
 
 main{
@@ -173,10 +167,11 @@ main{
 }
 
 .panel{
- background:#fff;
+ background:#172849ef;
+ color:#f4f8ff;
  border-radius:24px;
  padding:clamp(16px,4vw,28px);
- box-shadow:0 8px 24px #167dbb18;
+ box-shadow:0 8px 28px #0005;
  margin-bottom:18px;
 }
 
@@ -194,7 +189,7 @@ main{
 }
 
 .dice-stage{
- background:linear-gradient(135deg,#d8f3ff,#a9e2ff);
+ background:linear-gradient(135deg,#102a54,#47206c,#087b8d);
  background-size:cover;
  background-position:center;
  border-radius:22px;
@@ -340,8 +335,8 @@ button:disabled{
 }
 
 .secondary{
- background:#eaf8ff;
- color:#167dbb;
+ background:#28436c;
+ color:#fff;
 }
 
 .cosmic .secondary,.neon .secondary{
@@ -359,13 +354,6 @@ button:disabled{
  min-height:25px;
  font-weight:700;
  margin:12px 0 0;
-}
-
-.hint{
- font-size:13px;
- text-align:center;
- opacity:.75;
- margin-top:12px;
 }
 
 /* ONE SETTINGS MENU */
@@ -386,7 +374,7 @@ button:disabled{
 
 .setting-section{
  padding:17px 0;
- border-bottom:1px solid #cdeaf8;
+ border-bottom:1px solid #3a5276;
 }
 
 .setting-section:last-child{
@@ -427,8 +415,8 @@ input[type=color]{
 input[type=file]{max-width:220px}
 
 select{
- background:#eaf8ff;
- color:#167dbb;
+ background:#28436c;
+ color:#fff;
 }
 
 .sound-language{
@@ -490,10 +478,6 @@ footer{
 
  <div class="status" id="rollStatus" data-i="ready">
   Press ROLL to start
- </div>
-
- <div class="hint" data-i="rainbowHint">
-  Rainbow Dice appears about once every 10 rolls · ×3
  </div>
 </section>
 
@@ -613,10 +597,8 @@ const TEXT={
   roll:'КИДОК',
   mega:'МЕГА КИДОК',
   ready:'Натисни КИДОК, щоб почати',
-  rainbowHint:'Веселковий кубик приблизно кожні 10 кидків · ×3',
   diceBgTitle:'ФОН КУБИКІВ',
   mainBgTitle:'ГОЛОВНИЙ ФОН',
-  customize:'НАЛАШТУВАТИ',
   color1:'Колір 1',
   color2:'Колір 2',
   mix:'ЗМІШАТИ КОЛЬОРИ',
@@ -644,10 +626,8 @@ const TEXT={
   roll:'БРОСОК',
   mega:'МЕГА БРОСОК',
   ready:'Нажми БРОСОК, чтобы начать',
-  rainbowHint:'Радужный кубик примерно каждые 10 бросков · ×3',
   diceBgTitle:'ФОН КУБИКОВ',
   mainBgTitle:'ГЛАВНЫЙ ФОН',
-  customize:'НАСТРОИТЬ',
   color1:'Цвет 1',
   color2:'Цвет 2',
   mix:'СМЕШАТЬ ЦВЕТА',
@@ -675,10 +655,8 @@ const TEXT={
   roll:'ROLL',
   mega:'MEGA ROLL',
   ready:'Press ROLL to start',
-  rainbowHint:'Rainbow Dice appears about once every 10 rolls · ×3',
   diceBgTitle:'DICE BACKGROUND',
   mainBgTitle:'MAIN BACKGROUND',
-  customize:'CUSTOMIZE',
   color1:'Color 1',
   color2:'Color 2',
   mix:'MIX COLORS',
@@ -1003,7 +981,7 @@ function setMainBackground(value){
  document.body.style.backgroundImage='';
 
  const presets={
-  classic:'#dff5ff',
+  classic:'linear-gradient(135deg,#132d4c,#2c1455,#073b48)',
   mint:'linear-gradient(135deg,#e5fff1,#aee8c9)',
   sunset:'linear-gradient(135deg,#ffe3c7,#ffb3a7)',
   sky:'linear-gradient(135deg,#e4f7ff,#9edbff)'
