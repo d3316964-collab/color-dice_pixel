@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Color Dice</title>
+<title>PIXEL DICE</title>
 
 <style>
 :root{
@@ -22,7 +22,7 @@ body{
  background:var(--page);
  color:var(--ink);
  min-height:100vh;
- transition:background .35s;
+ transition:background .4s;
 }
 
 body.cosmic{
@@ -38,23 +38,20 @@ body.neon{
 header{
  max-width:900px;
  margin:auto;
- padding:28px 16px 8px;
+ padding:28px 16px 12px;
  text-align:center;
 }
 
 h1{
  margin:0;
  color:var(--deep);
- font-size:clamp(32px,7vw,50px);
- letter-spacing:2px;
+ font-size:clamp(38px,9vw,62px);
+ letter-spacing:4px;
+ font-weight:900;
+ text-shadow:0 3px 0 #fff,0 0 16px #48c5ff55;
 }
 
 .cosmic h1,.neon h1{color:#fff}
-
-.subtitle{
- margin:8px 0 20px;
- opacity:.8;
-}
 
 main{
  max-width:900px;
@@ -78,9 +75,23 @@ main{
 
 .section-title{
  text-align:center;
- font-size:21px;
+ font-size:20px;
  font-weight:800;
  margin:0 0 18px;
+}
+
+.dice-stage{
+ background:linear-gradient(135deg,#d8f3ff,#a9e2ff);
+ background-size:cover;
+ background-position:center;
+ border-radius:22px;
+ padding:20px 5px;
+ min-height:175px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ transition:background .4s;
 }
 
 .dice-row{
@@ -89,7 +100,8 @@ main{
  align-items:center;
  gap:clamp(7px,3vw,22px);
  flex-wrap:nowrap;
- margin:25px auto;
+ width:100%;
+ margin:10px auto;
  min-height:clamp(76px,18vw,132px);
 }
 
@@ -104,6 +116,7 @@ main{
  box-shadow:0 5px 12px #164d7025;
  flex:0 1 112px;
  min-width:0;
+ position:relative;
 }
 
 .die-inner{
@@ -112,7 +125,7 @@ main{
  border-radius:19%;
  display:grid;
  place-items:center;
- transition:background .25s;
+ transition:background .08s;
 }
 
 .dot{
@@ -141,13 +154,8 @@ main{
 .rainbow .die-inner{
  background:linear-gradient(
   135deg,
-  #ff4242,
-  #ffad35,
-  #fff04b,
-  #42d66d,
-  #36b9ff,
-  #8d5cff,
-  #ed54c9
+  #ff4242,#ffad35,#fff04b,
+  #42d66d,#36b9ff,#8d5cff,#ed54c9
  );
  background-size:300% 300%;
  animation:rainbow 2.4s linear infinite;
@@ -158,25 +166,57 @@ main{
  100%{background-position:100% 50%}
 }
 
+/* MEGA ROLL EFFECTS */
+
+.die.mega-active{
+ animation:megaFloat 2.8s ease-in-out infinite;
+ border-color:#fff;
+ box-shadow:
+ 0 0 7px #00f0ff,
+ 0 0 16px #00eaff,
+ 0 0 28px #00aaff,
+ 0 0 42px #008cff;
+}
+
+@keyframes megaFloat{
+ 0%,100%{transform:translateY(0) rotate(-3deg)}
+ 50%{transform:translateY(-12px) rotate(3deg)}
+}
+
+.die.mega-stopping{
+ animation:megaStop .55s ease-out forwards;
+}
+
+@keyframes megaStop{
+ 0%{transform:scale(1.13) rotate(20deg)}
+ 65%{transform:scale(.92) rotate(-7deg)}
+ 100%{transform:scale(1) rotate(0)}
+}
+
 .controls{
  display:flex;
  justify-content:center;
- gap:12px;
+ gap:10px;
  flex-wrap:wrap;
- margin:20px 0 8px;
+ margin:18px 0 8px;
 }
 
-button{
+button,select{
  border:0;
  border-radius:14px;
- padding:13px 20px;
+ padding:12px 18px;
  font-weight:700;
- font-size:15px;
+ font-size:14px;
  cursor:pointer;
  transition:transform .15s,filter .15s;
 }
 
 button:active{transform:scale(.97)}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
 
 .primary{
  background:var(--blue);
@@ -195,15 +235,15 @@ button:active{transform:scale(.97)}
 }
 
 .small{
- font-size:13px;
- padding:10px 14px;
+ font-size:12px;
+ padding:9px 13px;
 }
 
 .status{
  text-align:center;
  min-height:25px;
  font-weight:700;
- margin:14px 0 0;
+ margin:12px 0 0;
 }
 
 .hint{
@@ -216,13 +256,13 @@ button:active{transform:scale(.97)}
 .settings{
  display:flex;
  justify-content:center;
- gap:10px;
+ gap:9px;
  flex-wrap:wrap;
 }
 
 .background-menu{
  display:none;
- margin:18px auto 0;
+ margin:16px auto 0;
  max-width:600px;
  border-top:1px solid #cdeaf8;
  padding-top:16px;
@@ -256,6 +296,11 @@ input[type=color]{
 
 input[type=file]{max-width:220px}
 
+select{
+ background:#eaf8ff;
+ color:#167dbb;
+}
+
 footer{
  text-align:center;
  font-size:12px;
@@ -267,6 +312,7 @@ footer{
  .panel{border-radius:19px}
  .die{border-radius:21%}
  .dice-row{gap:6px}
+ .dice-stage{min-height:145px}
 }
 </style>
 </head>
@@ -274,83 +320,136 @@ footer{
 <body>
 
 <header>
- <h1>COLOR DICE</h1>
- <p class="subtitle">Roll the colors. Try your luck!</p>
+ <h1>PIXEL DICE</h1>
 </header>
 
 <main>
 
- <section class="panel">
-  <div class="section-title">COLOR DICE</div>
+<section class="panel">
+ <div class="section-title" data-i="dice">COLOR DICE</div>
 
+ <div class="dice-stage" id="diceStage">
   <div class="dice-row" id="mainDice"></div>
+ </div>
 
-  <div class="controls">
-   <button class="primary" id="rollBtn">ROLL</button>
-   <button class="secondary" id="megaBtn">MEGA ROLL</button>
+ <div class="controls">
+  <button class="primary" id="rollBtn" data-i="roll">ROLL</button>
+  <button class="secondary" id="megaBtn" data-i="mega">MEGA ROLL</button>
+ </div>
+
+ <div class="status" id="rollStatus" data-i="ready">
+  Press ROLL to start
+ </div>
+
+ <div class="hint" data-i="rainbowHint">
+  Rainbow Dice appears about once every 10 rolls · ×3
+ </div>
+</section>
+
+<!-- DICE BACKGROUND -->
+
+<section class="panel">
+ <div class="section-title" data-i="diceBgTitle">DICE BACKGROUND</div>
+
+ <div class="settings">
+  <button class="secondary small" id="diceBgBtn" data-i="customize">
+   CUSTOMIZE
+  </button>
+ </div>
+
+ <div class="background-menu" id="diceBgMenu">
+
+  <div class="preset">
+   <button class="secondary small" data-stage="classic" data-i="classic">Classic</button>
+   <button class="secondary small" data-stage="neon" data-i="neon">Neon</button>
+   <button class="secondary small" data-stage="space" data-i="space">Space</button>
+   <button class="secondary small" data-stage="sunset" data-i="sunset">Sunset</button>
+   <button class="secondary small" data-stage="mint" data-i="mint">Mint</button>
   </div>
 
-  <div class="status" id="rollStatus">
-   Press ROLL to start
+  <div class="custom-colors">
+   <label>
+    <span data-i="color1">Color 1</span>
+    <input type="color" id="stageA" value="#d8f3ff">
+   </label>
+
+   <label>
+    <span data-i="color2">Color 2</span>
+    <input type="color" id="stageB" value="#a9e2ff">
+   </label>
+
+   <button class="secondary small" id="stageMix" data-i="mix">MIX COLORS</button>
   </div>
 
-  <div class="hint">
-   Rainbow Dice appears about once every 10 rolls · ×3
+  <div class="custom-colors">
+   <label>
+    <span data-i="upload">Upload your photo</span>
+    <input type="file" id="stageUpload" accept="image/*">
+   </label>
   </div>
- </section>
+ </div>
+</section>
 
- <section class="panel">
-  <div class="section-title">BACKGROUND</div>
+<!-- MAIN BACKGROUND -->
 
-  <div class="settings">
-   <button class="secondary small" id="backgroundBtn">
-    CUSTOMIZE BACKGROUND
-   </button>
+<section class="panel">
+ <div class="section-title" data-i="mainBgTitle">MAIN BACKGROUND</div>
 
-   <button class="secondary small" id="soundBtn">
-    SOUND: OFF
-   </button>
+ <div class="settings">
+  <button class="secondary small" id="mainBgBtn" data-i="customize">CUSTOMIZE</button>
+  <button class="secondary small" id="soundBtn">SOUND: OFF</button>
+ </div>
+
+ <div class="background-menu" id="mainBgMenu">
+
+  <div class="preset">
+   <button class="secondary small" data-main="classic" data-i="classic">Classic</button>
+   <button class="secondary small" data-main="cosmic" data-i="cosmic">Cosmic</button>
+   <button class="secondary small" data-main="mint" data-i="mint">Mint</button>
+   <button class="secondary small" data-main="sunset" data-i="sunset">Sunset</button>
+   <button class="secondary small" data-main="sky" data-i="sky">Sky</button>
   </div>
 
-  <div class="background-menu" id="backgroundMenu">
+  <div class="custom-colors">
+   <label>
+    <span data-i="color1">Color 1</span>
+    <input type="color" id="mainA" value="#dff5ff">
+   </label>
 
-   <div class="preset">
-    <button class="secondary small" data-bg="classic">Classic</button>
-    <button class="secondary small" data-bg="cosmic">Cosmic</button>
-    <button class="secondary small" data-bg="mint">Mint</button>
-    <button class="secondary small" data-bg="sunset">Sunset</button>
-    <button class="secondary small" data-bg="sky">Sky</button>
-   </div>
+   <label>
+    <span data-i="color2">Color 2</span>
+    <input type="color" id="mainB" value="#b9f1d2">
+   </label>
 
-   <div class="custom-colors">
-    <label>
-     Color 1
-     <input type="color" id="colorA" value="#dff5ff">
-    </label>
-
-    <label>
-     Color 2
-     <input type="color" id="colorB" value="#b9f1d2">
-    </label>
-
-    <button class="secondary small" id="mixBtn">
-     MIX COLORS
-    </button>
-   </div>
-
-   <div class="custom-colors">
-    <label>
-     Upload background
-     <input type="file" id="bgUpload" accept="image/*">
-    </label>
-   </div>
-
+   <button class="secondary small" id="mainMix" data-i="mix">MIX COLORS</button>
   </div>
- </section>
+
+  <div class="custom-colors">
+   <label>
+    <span data-i="upload">Upload your photo</span>
+    <input type="file" id="mainUpload" accept="image/*">
+   </label>
+  </div>
+ </div>
+</section>
+
+<!-- LANGUAGE -->
+
+<section class="panel">
+ <div class="section-title" data-i="languageTitle">LANGUAGE</div>
+
+ <div class="settings">
+  <select id="language">
+   <option value="uk">🇺🇦 Українська</option>
+   <option value="ru">🇷🇺 Русский</option>
+   <option value="en">🇬🇧 English</option>
+  </select>
+ </div>
+</section>
 
 </main>
 
-<footer>COLOR DICE · Have fun!</footer>
+<footer>PIXEL DICE · 2.0</footer>
 
 <script>
 const COLORS=[
@@ -362,13 +461,130 @@ const COLORS=[
  {name:'Purple',value:'#9664dc'}
 ];
 
+const TEXT={
+ uk:{
+  dice:'КОЛЬОРОВІ КУБИКИ',
+  roll:'КИДОК',
+  mega:'МЕГА КИДОК',
+  ready:'Натисни КИДОК, щоб почати',
+  rainbowHint:'Веселковий кубик приблизно кожні 10 кидків · ×3',
+  diceBgTitle:'ФОН КУБИКІВ',
+  mainBgTitle:'ГОЛОВНИЙ ФОН',
+  customize:'НАЛАШТУВАТИ',
+  color1:'Колір 1',
+  color2:'Колір 2',
+  mix:'ЗМІШАТИ КОЛЬОРИ',
+  upload:'Завантажити фото',
+  languageTitle:'МОВА',
+  sound:'ЗВУК: ',
+  on:'УВІМК.',
+  off:'ВИМК.',
+  megaStart:'МЕГА КИДОК...',
+  revealing:'Зупиняється кубик',
+  complete:'МЕГА КИДОК ЗАВЕРШЕНО!',
+  rainbow:'ВЕСЕЛКОВИЙ КУБИК! ×3',
+  result:'Кидок завершено!',
+  classic:'Класичний',
+  neon:'Неон',
+  space:'Космос',
+  sunset:'Захід сонця',
+  mint:'М’ята',
+  cosmic:'Космос',
+  sky:'Небо'
+ },
+ ru:{
+  dice:'ЦВЕТНЫЕ КУБИКИ',
+  roll:'БРОСОК',
+  mega:'МЕГА БРОСОК',
+  ready:'Нажми БРОСОК, чтобы начать',
+  rainbowHint:'Радужный кубик примерно каждые 10 бросков · ×3',
+  diceBgTitle:'ФОН КУБИКОВ',
+  mainBgTitle:'ГЛАВНЫЙ ФОН',
+  customize:'НАСТРОИТЬ',
+  color1:'Цвет 1',
+  color2:'Цвет 2',
+  mix:'СМЕШАТЬ ЦВЕТА',
+  upload:'Загрузить фото',
+  languageTitle:'ЯЗЫК',
+  sound:'ЗВУК: ',
+  on:'ВКЛ.',
+  off:'ВЫКЛ.',
+  megaStart:'МЕГА БРОСОК...',
+  revealing:'Останавливается кубик',
+  complete:'МЕГА БРОСОК ЗАВЕРШЁН!',
+  rainbow:'РАДУЖНЫЙ КУБИК! ×3',
+  result:'Бросок завершён!',
+  classic:'Классический',
+  neon:'Неон',
+  space:'Космос',
+  sunset:'Закат',
+  mint:'Мята',
+  cosmic:'Космос',
+  sky:'Небо'
+ },
+ en:{
+  dice:'COLOR DICE',
+  roll:'ROLL',
+  mega:'MEGA ROLL',
+  ready:'Press ROLL to start',
+  rainbowHint:'Rainbow Dice appears about once every 10 rolls · ×3',
+  diceBgTitle:'DICE BACKGROUND',
+  mainBgTitle:'MAIN BACKGROUND',
+  customize:'CUSTOMIZE',
+  color1:'Color 1',
+  color2:'Color 2',
+  mix:'MIX COLORS',
+  upload:'Upload your photo',
+  languageTitle:'LANGUAGE',
+  sound:'SOUND: ',
+  on:'ON',
+  off:'OFF',
+  megaStart:'MEGA ROLL...',
+  revealing:'Stopping dice',
+  complete:'MEGA ROLL COMPLETE!',
+  rainbow:'RAINBOW DICE! ×3',
+  result:'Roll complete!',
+  classic:'Classic',
+  neon:'Neon',
+  space:'Space',
+  sunset:'Sunset',
+  mint:'Mint',
+  cosmic:'Cosmic',
+  sky:'Sky'
+ }
+};
+
+const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
+let language='uk';
 let rollCount=0;
 let rolling=false;
 let soundOn=false;
 let audioCtx=null;
-let bgObjectUrl=null;
+let stageObjectUrl=null;
+let mainObjectUrl=null;
+
+function tr(key){
+ return TEXT[language][key]||key;
+}
+
+function translate(){
+ document.querySelectorAll('[data-i]').forEach(el=>{
+  el.textContent=tr(el.dataset.i);
+ });
+
+ $('soundBtn').textContent=
+  tr('sound')+(soundOn?tr('on'):tr('off'));
+
+ $('rollStatus').textContent=tr('ready');
+ document.documentElement.lang=language;
+}
+
+$('language').onchange=e=>{
+ language=e.target.value;
+ translate();
+};
 
 function playTone(freq=440,duration=.09,type='sine',volume=.035){
  if(!soundOn)return;
@@ -414,7 +630,7 @@ function makeDie(container){
  return die;
 }
 
-const mainDiceEl=document.getElementById('mainDice');
+const mainDiceEl=$('mainDice');
 
 const mainDice=Array.from(
  {length:4},
@@ -438,10 +654,18 @@ function rollSounds(){
  setTimeout(()=>playTone(390,.07,'triangle'),100);
 }
 
+function setButtonsDisabled(disabled){
+ $('rollBtn').disabled=disabled;
+ $('megaBtn').disabled=disabled;
+}
+
+/* NORMAL ROLL */
+
 async function normalRoll(){
  if(rolling)return;
 
  rolling=true;
+ setButtonsDisabled(true);
  rollCount++;
 
  const results=Array.from({length:4},randomColor);
@@ -464,12 +688,10 @@ async function normalRoll(){
   setDie(d,results[i].value,i===rainbowIndex);
  });
 
- const status=document.getElementById('rollStatus');
-
- status.textContent=
+ $('rollStatus').textContent=
   rainbowIndex>=0
-   ?'🌈 RAINBOW DICE! ×3'
-   :'Roll #'+rollCount+' complete';
+   ?'🌈 '+tr('rainbow')
+   :tr('result')+' #' +rollCount;
 
  if(rainbowIndex>=0){
   playTone(660,.18,'sine');
@@ -477,15 +699,17 @@ async function normalRoll(){
  }
 
  rolling=false;
+ setButtonsDisabled(false);
 }
+
+/* MEGA ROLL */
 
 async function megaRoll(){
  if(rolling)return;
 
  rolling=true;
+ setButtonsDisabled(true);
  rollCount++;
-
- document.body.classList.add('neon');
 
  const results=Array.from({length:4},randomColor);
 
@@ -494,123 +718,202 @@ async function megaRoll(){
    ?Math.floor(Math.random()*4)
    :-1;
 
+ document.body.classList.add('neon');
+
  mainDice.forEach(d=>{
-  d.classList.add('rolling');
+  d.classList.remove('rainbow','rolling','mega-stopping');
+  d.classList.add('mega-active');
   d.classList.add('hidden-result');
  });
 
- document.getElementById('rollStatus').textContent='MEGA ROLL...';
+ $('rollStatus').textContent=tr('megaStart');
 
  rollSounds();
 
- await sleep(650);
+ // Кожен кубик швидко змінює кольори,
+ // а потім поступово сповільнюється.
 
  for(let i=0;i<4;i++){
-  mainDice[i].classList.remove('rolling');
 
-  setDie(
-   mainDice[i],
-   results[i].value,
-   i===rainbowIndex
-  );
+  const die=mainDice[i];
 
-  playTone(420+i*90,.09,'sine');
+  const totalSteps=15;
+  const startDelay=55;
+  const endDelay=270;
 
-  document.getElementById('rollStatus').textContent=
-   'Revealing '+(i+1)+' / 4';
+  for(let step=0;step<totalSteps;step++){
 
-  await sleep(420);
+   const progress=step/(totalSteps-1);
+
+   const delay=
+    startDelay+
+    (endDelay-startDelay)*progress*progress;
+
+   const color=
+    step===totalSteps-1
+     ?results[i]
+     :randomColor();
+
+   setDie(die,color.value,false);
+
+   $('rollStatus').textContent=
+    tr('revealing')+' '+(i+1)+' / 4';
+
+   playTone(300+Math.random()*300,.035,'sine',.015);
+
+   await sleep(delay);
+  }
+
+  die.classList.remove('hidden-result');
+  die.classList.remove('mega-active');
+  die.classList.add('mega-stopping');
+
+  setDie(die,results[i].value,i===rainbowIndex);
+
+  playTone(520+i*100,.12,'sine');
+
+  await sleep(230);
  }
 
- document.getElementById('rollStatus').textContent=
+ mainDice.forEach(d=>{
+  d.classList.remove('mega-active');
+  d.classList.remove('mega-stopping');
+ });
+
+ $('rollStatus').textContent=
   rainbowIndex>=0
-   ?'🌈 RAINBOW DICE! ×3'
-   :'MEGA ROLL complete!';
+   ?'🌈 '+tr('rainbow')
+   :tr('complete');
 
  if(rainbowIndex>=0){
   playTone(760,.22);
   setTimeout(()=>playTone(980,.22),160);
  }
 
- await sleep(650);
+ await sleep(500);
 
  document.body.classList.remove('neon');
+
  rolling=false;
+ setButtonsDisabled(false);
 }
 
-document.getElementById('rollBtn').onclick=normalRoll;
-document.getElementById('megaBtn').onclick=megaRoll;
+$('rollBtn').onclick=normalRoll;
+$('megaBtn').onclick=megaRoll;
 
-document.getElementById('backgroundBtn').onclick=()=>{
- document.getElementById('backgroundMenu')
-  .classList.toggle('open');
+/* BACKGROUND MENUS */
+
+$('diceBgBtn').onclick=()=>{
+ $('diceBgMenu').classList.toggle('open');
 };
 
-document.getElementById('soundBtn').onclick=()=>{
+$('mainBgBtn').onclick=()=>{
+ $('mainBgMenu').classList.toggle('open');
+};
+
+function setStageBackground(value){
+ const stage=$('diceStage');
+
+ stage.style.backgroundImage='none';
+
+ const presets={
+  classic:'linear-gradient(135deg,#d8f3ff,#a9e2ff)',
+  neon:'linear-gradient(135deg,#102a54,#47206c,#087b8d)',
+  space:'radial-gradient(circle at 25% 20%,#5369b7,#151c44 70%,#080d25)',
+  sunset:'linear-gradient(135deg,#ffdfc2,#ff9d9d)',
+  mint:'linear-gradient(135deg,#e5fff1,#aee8c9)'
+ };
+
+ stage.style.background=presets[value]||presets.classic;
+}
+
+document.querySelectorAll('[data-stage]').forEach(btn=>{
+ btn.onclick=()=>setStageBackground(btn.dataset.stage);
+});
+
+$('stageMix').onclick=()=>{
+ $('diceStage').style.backgroundImage='none';
+
+ $('diceStage').style.background=
+  `linear-gradient(135deg,${$('stageA').value},${$('stageB').value})`;
+};
+
+$('stageUpload').onchange=e=>{
+ const file=e.target.files&&e.target.files[0];
+ if(!file)return;
+
+ if(stageObjectUrl)URL.revokeObjectURL(stageObjectUrl);
+
+ stageObjectUrl=URL.createObjectURL(file);
+
+ $('diceStage').style.background=
+  `center/cover no-repeat url("${stageObjectUrl}")`;
+};
+
+/* MAIN BACKGROUND */
+
+function setMainBackground(value){
+ document.body.classList.remove('cosmic','neon');
+ document.body.style.backgroundImage='';
+
+ const presets={
+  classic:'#dff5ff',
+  mint:'linear-gradient(135deg,#e5fff1,#aee8c9)',
+  sunset:'linear-gradient(135deg,#ffe3c7,#ffb3a7)',
+  sky:'linear-gradient(135deg,#e4f7ff,#9edbff)'
+ };
+
+ if(value==='cosmic'){
+  document.body.classList.add('cosmic');
+ }else{
+  document.body.style.background=presets[value]||presets.classic;
+ }
+}
+
+document.querySelectorAll('[data-main]').forEach(btn=>{
+ btn.onclick=()=>setMainBackground(btn.dataset.main);
+});
+
+$('mainMix').onclick=()=>{
+ document.body.classList.remove('cosmic','neon');
+ document.body.style.backgroundImage='';
+
+ document.body.style.background=
+  `linear-gradient(135deg,${$('mainA').value},${$('mainB').value})`;
+};
+
+$('mainUpload').onchange=e=>{
+ const file=e.target.files&&e.target.files[0];
+ if(!file)return;
+
+ if(mainObjectUrl)URL.revokeObjectURL(mainObjectUrl);
+
+ mainObjectUrl=URL.createObjectURL(file);
+
+ document.body.classList.remove('cosmic','neon');
+
+ document.body.style.background=
+  `center/cover fixed no-repeat url("${mainObjectUrl}")`;
+};
+
+/* SOUND */
+
+$('soundBtn').onclick=()=>{
  soundOn=!soundOn;
 
- document.getElementById('soundBtn').textContent=
-  'SOUND: '+(soundOn?'ON':'OFF');
+ $('soundBtn').textContent=
+  tr('sound')+(soundOn?tr('on'):tr('off'));
 
  if(soundOn)playTone(520,.12);
 };
 
-document.querySelectorAll('[data-bg]').forEach(btn=>{
- btn.onclick=()=>{
-  document.body.classList.remove('cosmic','neon');
-  document.body.style.backgroundImage='';
-
-  const bg=btn.dataset.bg;
-
-  if(bg==='cosmic'){
-   document.body.classList.add('cosmic');
-  }
-  else if(bg==='mint'){
-   document.body.style.background=
-    'linear-gradient(135deg,#e5fff1,#aee8c9)';
-  }
-  else if(bg==='sunset'){
-   document.body.style.background=
-    'linear-gradient(135deg,#ffe3c7,#ffb3a7)';
-  }
-  else if(bg==='sky'){
-   document.body.style.background=
-    'linear-gradient(135deg,#e4f7ff,#9edbff)';
-  }
-  else{
-   document.body.style.background='#dff5ff';
-  }
- };
-});
-
-document.getElementById('mixBtn').onclick=()=>{
- document.body.classList.remove('cosmic','neon');
-
- document.body.style.background=
-  `linear-gradient(135deg,
-  ${document.getElementById('colorA').value},
-  ${document.getElementById('colorB').value})`;
-};
-
-document.getElementById('bgUpload').onchange=e=>{
- const file=e.target.files&&e.target.files[0];
-
- if(!file)return;
-
- if(bgObjectUrl){
-  URL.revokeObjectURL(bgObjectUrl);
- }
-
- bgObjectUrl=URL.createObjectURL(file);
-
- document.body.classList.remove('cosmic','neon');
-
- document.body.style.background=
-  `center/cover fixed no-repeat url("${bgObjectUrl}")`;
-};
+/* INITIAL STATE */
 
 mainDice.forEach(d=>setDie(d,'#cbd5dc'));
 
+translate();
+
 </script>
 </body>
-</html>
+ </html>
+ 
