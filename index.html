@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -38,11 +39,12 @@ body.neon{
 header{
  max-width:900px;
  margin:auto;
- padding:28px 16px 12px;
+ padding:35px 65px 18px;
  text-align:center;
+ position:relative;
 }
 
-/* PIXEL DICE TITLE */
+/* PIXEL DICE WAVE TITLE */
 
 h1{
  position:relative;
@@ -52,12 +54,32 @@ h1{
  font-size:clamp(38px,9vw,62px);
  letter-spacing:4px;
  font-weight:900;
- animation:titleFloat 2.8s ease-in-out infinite;
  text-shadow:
   0 3px 0 #fff,
   0 0 8px #39caff,
   0 0 18px #39caff,
   0 0 30px #a34cff;
+}
+
+h1 span{
+ display:inline-block;
+ animation:letterWave 2.8s ease-in-out infinite;
+}
+
+h1 span:nth-child(1){animation-delay:0s}
+h1 span:nth-child(2){animation-delay:.12s}
+h1 span:nth-child(3){animation-delay:.24s}
+h1 span:nth-child(4){animation-delay:.36s}
+h1 span:nth-child(5){animation-delay:.48s}
+h1 span:nth-child(6){animation-delay:.72s}
+h1 span:nth-child(7){animation-delay:.84s}
+h1 span:nth-child(8){animation-delay:.96s}
+h1 span:nth-child(9){animation-delay:1.08s}
+h1 span:nth-child(10){animation-delay:1.2s}
+
+@keyframes letterWave{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-13px)}
 }
 
 .cosmic h1,.neon h1{color:#fff}
@@ -78,11 +100,6 @@ h1::before{
 h1::after{
  color:#d64cff;
  animation:pixelGlitch2 3.4s infinite;
-}
-
-@keyframes titleFloat{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-12px)}
 }
 
 @keyframes pixelGlitch{
@@ -121,6 +138,32 @@ h1::after{
   clip-path:inset(45% 0 35% 0);
   transform:translate(2px,1px);
  }
+}
+
+/* SETTINGS GEAR */
+
+.gear-btn{
+ position:absolute;
+ right:15px;
+ top:32px;
+ width:48px;
+ height:48px;
+ padding:0;
+ border-radius:15px;
+ background:#fff;
+ color:#167dbb;
+ font-size:26px;
+ box-shadow:0 4px 12px #167dbb25;
+ transition:transform .3s,background .3s;
+}
+
+.gear-btn:hover{
+ transform:rotate(45deg);
+}
+
+.cosmic .gear-btn,.neon .gear-btn{
+ background:#28436c;
+ color:#fff;
 }
 
 main{
@@ -236,7 +279,7 @@ main{
  100%{background-position:100% 50%}
 }
 
-/* MEGA ROLL EFFECTS */
+/* MEGA ROLL */
 
 .die.mega-active{
  animation:megaFloat 2.8s ease-in-out infinite;
@@ -262,6 +305,8 @@ main{
  65%{transform:scale(.92) rotate(-7deg)}
  100%{transform:scale(1) rotate(0)}
 }
+
+/* BUTTONS */
 
 .controls{
  display:flex;
@@ -323,22 +368,37 @@ button:disabled{
  margin-top:12px;
 }
 
-.settings{
- display:flex;
- justify-content:center;
- gap:9px;
- flex-wrap:wrap;
-}
+/* ONE SETTINGS MENU */
 
-.background-menu{
+.settings-panel{
  display:none;
- margin:16px auto 0;
- max-width:600px;
- border-top:1px solid #cdeaf8;
- padding-top:16px;
+ animation:settingsOpen .3s ease;
 }
 
-.background-menu.open{display:block}
+.settings-panel.open{
+ display:block;
+}
+
+@keyframes settingsOpen{
+ from{opacity:0;transform:translateY(-10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.setting-section{
+ padding:17px 0;
+ border-bottom:1px solid #cdeaf8;
+}
+
+.setting-section:last-child{
+ border-bottom:0;
+}
+
+.setting-heading{
+ font-size:17px;
+ font-weight:900;
+ text-align:center;
+ margin-bottom:14px;
+}
 
 .preset{
  display:flex;
@@ -371,6 +431,14 @@ select{
  color:#167dbb;
 }
 
+.sound-language{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+
 footer{
  text-align:center;
  font-size:12px;
@@ -383,6 +451,14 @@ footer{
  .die{border-radius:21%}
  .dice-row{gap:6px}
  .dice-stage{min-height:145px}
+ header{padding-top:35px}
+ .gear-btn{
+  width:42px;
+  height:42px;
+  font-size:23px;
+  top:25px;
+  right:12px;
+ }
 }
 </style>
 </head>
@@ -390,7 +466,12 @@ footer{
 <body>
 
 <header>
- <h1 data-text="PIXEL DICE">PIXEL DICE</h1>
+ <h1 data-text="PIXEL DICE">
+  <span>P</span><span>I</span><span>X</span><span>E</span><span>L</span>
+  <span> </span><span>D</span><span>I</span><span>C</span><span>E</span>
+ </h1>
+
+ <button class="gear-btn" id="gearBtn" aria-label="Settings">⚙️</button>
 </header>
 
 <main>
@@ -416,18 +497,13 @@ footer{
  </div>
 </section>
 
-<!-- DICE BACKGROUND -->
+<!-- ALL SETTINGS IN ONE MENU -->
 
-<section class="panel">
- <div class="section-title" data-i="diceBgTitle">DICE BACKGROUND</div>
+<section class="panel settings-panel" id="settingsPanel">
 
- <div class="settings">
-  <button class="secondary small" id="diceBgBtn" data-i="customize">
-   CUSTOMIZE
-  </button>
- </div>
-
- <div class="background-menu" id="diceBgMenu">
+ <!-- DICE BACKGROUND -->
+ <div class="setting-section">
+  <div class="setting-heading" data-i="diceBgTitle">ФОН КУБИКІВ</div>
 
   <div class="preset">
    <button class="secondary small" data-stage="classic" data-i="classic">Classic</button>
@@ -458,19 +534,10 @@ footer{
    </label>
   </div>
  </div>
-</section>
 
-<!-- MAIN BACKGROUND -->
-
-<section class="panel">
- <div class="section-title" data-i="mainBgTitle">MAIN BACKGROUND</div>
-
- <div class="settings">
-  <button class="secondary small" id="mainBgBtn" data-i="customize">CUSTOMIZE</button>
-  <button class="secondary small" id="soundBtn">SOUND: OFF</button>
- </div>
-
- <div class="background-menu" id="mainBgMenu">
+ <!-- MAIN BACKGROUND -->
+ <div class="setting-section">
+  <div class="setting-heading" data-i="mainBgTitle">ГОЛОВНИЙ ФОН</div>
 
   <div class="preset">
    <button class="secondary small" data-main="classic" data-i="classic">Classic</button>
@@ -501,20 +568,29 @@ footer{
    </label>
   </div>
  </div>
-</section>
 
-<!-- LANGUAGE -->
+ <!-- LANGUAGE -->
+ <div class="setting-section">
+  <div class="setting-heading" data-i="languageTitle">МОВА</div>
 
-<section class="panel">
- <div class="section-title" data-i="languageTitle">LANGUAGE</div>
-
- <div class="settings">
-  <select id="language">
-   <option value="uk">🇺🇦 Українська</option>
-   <option value="ru">🇷🇺 Русский</option>
-   <option value="en">🇬🇧 English</option>
-  </select>
+  <div class="sound-language">
+   <select id="language">
+    <option value="uk">🇺🇦 Українська</option>
+    <option value="ru">🇷🇺 Русский</option>
+    <option value="en">🇬🇧 English</option>
+   </select>
+  </div>
  </div>
+
+ <!-- SOUND -->
+ <div class="setting-section">
+  <div class="setting-heading" data-i="soundTitle">ЗВУК</div>
+
+  <div class="sound-language">
+   <button class="secondary" id="soundBtn">ЗВУК: ВИМК.</button>
+  </div>
+ </div>
+
 </section>
 
 </main>
@@ -546,6 +622,7 @@ const TEXT={
   mix:'ЗМІШАТИ КОЛЬОРИ',
   upload:'Завантажити фото',
   languageTitle:'МОВА',
+  soundTitle:'ЗВУК',
   sound:'ЗВУК: ',
   on:'УВІМК.',
   off:'ВИМК.',
@@ -576,6 +653,7 @@ const TEXT={
   mix:'СМЕШАТЬ ЦВЕТА',
   upload:'Загрузить фото',
   languageTitle:'ЯЗЫК',
+  soundTitle:'ЗВУК',
   sound:'ЗВУК: ',
   on:'ВКЛ.',
   off:'ВЫКЛ.',
@@ -606,6 +684,7 @@ const TEXT={
   mix:'MIX COLORS',
   upload:'Upload your photo',
   languageTitle:'LANGUAGE',
+  soundTitle:'SOUND',
   sound:'SOUND: ',
   on:'ON',
   off:'OFF',
@@ -655,6 +734,14 @@ $('language').onchange=e=>{
  language=e.target.value;
  translate();
 };
+
+/* SETTINGS BUTTON */
+
+$('gearBtn').onclick=()=>{
+ $('settingsPanel').classList.toggle('open');
+};
+
+/* SOUND SYSTEM */
 
 function playTone(freq=440,duration=.09,type='sine',volume=.035){
  if(!soundOn)return;
@@ -800,9 +887,6 @@ async function megaRoll(){
 
  rollSounds();
 
- // Кожен кубик швидко змінює кольори,
- // а потім поступово сповільнюється.
-
  for(let i=0;i<4;i++){
 
   const die=mainDice[i];
@@ -871,15 +955,7 @@ async function megaRoll(){
 $('rollBtn').onclick=normalRoll;
 $('megaBtn').onclick=megaRoll;
 
-/* BACKGROUND MENUS */
-
-$('diceBgBtn').onclick=()=>{
- $('diceBgMenu').classList.toggle('open');
-};
-
-$('mainBgBtn').onclick=()=>{
- $('mainBgMenu').classList.toggle('open');
-};
+/* DICE BACKGROUND */
 
 function setStageBackground(value){
  const stage=$('diceStage');
@@ -966,7 +1042,7 @@ $('mainUpload').onchange=e=>{
   `center/cover fixed no-repeat url("${mainObjectUrl}")`;
 };
 
-/* SOUND */
+/* SOUND BUTTON */
 
 $('soundBtn').onclick=()=>{
  soundOn=!soundOn;
@@ -982,8 +1058,7 @@ $('soundBtn').onclick=()=>{
 mainDice.forEach(d=>setDie(d,'#cbd5dc'));
 
 translate();
-
 </script>
+
 </body>
 </html>
-
